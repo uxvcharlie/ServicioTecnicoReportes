@@ -1,0 +1,30 @@
+                                Table "servicios.clientes"
+   Column   |          Type          | Collation | Nullable |           Default            
+------------+------------------------+-----------+----------+------------------------------
+ id_cliente | integer                |           | not null | generated always as identity
+ nombre     | character varying(100) |           | not null | 
+ telefono   | character varying(20)  |           | not null | 
+ correo     | character varying(120) |           | not null | 
+Indexes:
+    "pk_clientes" PRIMARY KEY, btree (id_cliente)
+    "uq_clientes_correo" UNIQUE CONSTRAINT, btree (correo)
+Referenced by:
+    TABLE "servicios.ordenes_servicio" CONSTRAINT "fk_ordenes_cliente" FOREIGN KEY (id_cliente) REFERENCES servicios.clientes(id_cliente)
+
+                              Table "servicios.ordenes_servicio"
+    Column     |          Type          | Collation | Nullable |           Default            
+---------------+------------------------+-----------+----------+------------------------------
+ id_orden      | integer                |           | not null | generated always as identity
+ id_cliente    | integer                |           | not null | 
+ fecha_orden   | date                   |           | not null | CURRENT_DATE
+ tipo_servicio | character varying(100) |           | not null | 
+ costo         | numeric(10,2)          |           | not null | 
+ estado        | character varying(20)  |           | not null | 
+Indexes:
+    "pk_ordenes_servicio" PRIMARY KEY, btree (id_orden)
+Check constraints:
+    "ck_ordenes_costo" CHECK (costo >= 0::numeric)
+    "ck_ordenes_estado" CHECK (estado::text = ANY (ARRAY['Pendiente'::character varying, 'En proceso'::character varying, 'Finalizada'::character varying]::text[]))
+Foreign-key constraints:
+    "fk_ordenes_cliente" FOREIGN KEY (id_cliente) REFERENCES servicios.clientes(id_cliente)
+
