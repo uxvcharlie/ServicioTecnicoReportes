@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.uam.serviciotecnico.controllers.ReportesServicioController"
+      styleClass="raiz" stylesheets="@estilos.css" spacing="14" prefWidth="520">
+    <padding>
+        <Insets top="24" right="28" bottom="20" left="28"/>
+    </padding>
+
+    <Label text="Reportes de servicio técnico" styleClass="titulo"/>
+    <Separator/>
+
+    <VBox spacing="10" styleClass="seccion">
+        <Label text="Reporte general de órdenes de servicio" styleClass="subtitulo"/>
+        <Label text="Muestra todas las órdenes registradas, con el total de órdenes y la suma de costos."
+               wrapText="true" styleClass="ayuda"/>
+        <Button fx:id="btnReporteGeneral" text="Generar reporte general"
+                onAction="#generarReporteGeneral" styleClass="boton"/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="seccion">
+        <Label text="Reporte de órdenes de servicio por cliente" styleClass="subtitulo"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="ID del cliente" labelFor="$txtIdCliente"/>
+            <TextField fx:id="txtIdCliente" promptText="Ej.: 1" prefColumnCount="8"
+                       onAction="#generarReportePorCliente"/>
+        </HBox>
+        <Button fx:id="btnReportePorCliente" text="Generar reporte por cliente"
+                onAction="#generarReportePorCliente" styleClass="boton"/>
+    </VBox>
+
+    <Label fx:id="lblEstado" wrapText="true" styleClass="estado"/>
+</VBox>
