@@ -1,0 +1,70 @@
+== Conteos ==
+ clientes | ordenes 
+----------+---------
+        6 |      18
+(1 row)
+
+== Órdenes por cliente (incluye clientes sin órdenes) ==
+ id_cliente |        nombre        | ordenes |  total  
+------------+----------------------+---------+---------
+          1 | María José Gutiérrez |       5 | 6600.75
+          2 | Carlos Peña Rivas    |       5 | 5100.00
+          3 | Ana Lucía Martínez   |       3 | 1500.00
+          4 | Jorge Ñamendi López  |       3 | 5650.50
+          5 | Sofía Hernández      |       2 | 3350.00
+          6 | Roberto Castillo     |       0 |       0
+(6 rows)
+
+== Órdenes por estado ==
+   estado   | count 
+------------+-------
+ En proceso |     4
+ Finalizada |     8
+ Pendiente  |     6
+(3 rows)
+
+== 1. FK: orden con un cliente que no existe (debe fallar) ==
+BEGIN
+psql:sql/verificacion_restricciones.sql:26: ERROR:  insert or update on table "ordenes_servicio" violates foreign key constraint "fk_ordenes_cliente"
+DETAIL:  Key (id_cliente)=(999) is not present in table "clientes".
+ROLLBACK
+== 2. UNIQUE: correo repetido (debe fallar) ==
+BEGIN
+psql:sql/verificacion_restricciones.sql:32: ERROR:  duplicate key value violates unique constraint "uq_clientes_correo"
+DETAIL:  Key (correo)=(carlos.pena@correo.com) already exists.
+ROLLBACK
+== 3. CHECK: costo negativo (debe fallar) ==
+BEGIN
+psql:sql/verificacion_restricciones.sql:38: ERROR:  new row for relation "ordenes_servicio" violates check constraint "ck_ordenes_costo"
+DETAIL:  Failing row contains (25, 1, 2026-12-04, Prueba, -5.00, Pendiente).
+ROLLBACK
+== 4. CHECK: estado fuera del catálogo (debe fallar) ==
+BEGIN
+psql:sql/verificacion_restricciones.sql:44: ERROR:  new row for relation "ordenes_servicio" violates check constraint "ck_ordenes_estado"
+DETAIL:  Failing row contains (26, 1, 2026-12-04, Prueba, 100.00, Cancelada).
+ROLLBACK
+== 5. NOT NULL: orden sin tipo de servicio (debe fallar) ==
+BEGIN
+psql:sql/verificacion_restricciones.sql:50: ERROR:  null value in column "tipo_servicio" of relation "ordenes_servicio" violates not-null constraint
+DETAIL:  Failing row contains (27, 1, 2026-12-04, null, 100.00, Pendiente).
+ROLLBACK
+== 6. FK: borrar un cliente que tiene órdenes (debe fallar) ==
+BEGIN
+psql:sql/verificacion_restricciones.sql:55: ERROR:  update or delete on table "clientes" violates foreign key constraint "fk_ordenes_cliente" on table "ordenes_servicio"
+DETAIL:  Key (id_cliente)=(1) is still referenced from table "ordenes_servicio".
+ROLLBACK
+== 7. DEFAULT: orden sin fecha toma CURRENT_DATE (debe funcionar) ==
+BEGIN
+ id_orden | fecha_orden | es_hoy 
+----------+-------------+--------
+       28 | 2026-12-04  | t
+(1 row)
+
+INSERT 0 1
+ROLLBACK
+== Conteos después de las pruebas (deben ser los mismos) ==
+ clientes | ordenes 
+----------+---------
+        6 |      18
+(1 row)
+

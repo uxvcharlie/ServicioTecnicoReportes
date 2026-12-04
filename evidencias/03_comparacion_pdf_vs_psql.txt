@@ -1,0 +1,21 @@
+Comparación del contenido de los PDF generados por la app con la misma consulta en psql
+Fecha: 2026-12-04 17:06
+
+== 16_reporte_general.pdf (sin filtro) ==
+Filas (id, fecha, costo) y orden: IGUALES, 18 filas
+psql: cantidad=18  suma=22201.25
+PDF : Cantidad total de órdenes: 18 Suma de costos: C$ 22,201.25 
+Fuentes del PDF: UGWLKF+DejaVuSans-Bold GTSIUB+DejaVuSans 
+
+== 17_reporte_cliente_1.pdf (WHERE id_cliente = 1) ==
+Filas (id, fecha, costo) y orden: IGUALES, 5 filas
+psql: cantidad=5  suma=6600.75
+PDF : Cantidad de órdenes: 5 Suma de costos: C$ 6,600.75 
+Fuentes del PDF: YZXDII+DejaVuSans-Bold BXTZZW+DejaVuSans 
+
+== 18_reporte_cliente_4.pdf (WHERE id_cliente = 4) ==
+Filas (id, fecha, costo) y orden: IGUALES, 3 filas
+psql: cantidad=3  suma=5650.50
+PDF : Cantidad de órdenes: 3 Suma de costos: C$ 5,650.50 
+Fuentes del PDF: IMYPDB+DejaVuSans-Bold LQNXDW+DejaVuSans 
+
